@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDAI — design by Eduard Khachatryan</title>
+<meta name="claude:search" content="Concept landing page for EDAI, a fictional AI analytics assistant for e-commerce teams. Light warm-grey design with one orange accent, product dashboard mockup, bento feature grid, pricing and FAQ. Portfolio web design concept, SaaS landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (match Figma variables) ===== */
+:root{
+  --bg-canvas:#F4F4F1; --bg-surface:#FFFFFF; --bg-subtle:#EAEAE5;
+  --bg-inverse:#111113; --bg-inverse-raised:#1C1C1F;
+  --text-primary:#16161A; --text-secondary:#6B6B73;
+  --text-inverse:#FFFFFF; --text-inverse-muted:#9A9AA3;
+  --accent:#FF5B1F; --accent-hover:#E64A10; --accent-soft:#FFE6DB;
+  --border:#E2E2DC; --border-inverse:#2C2C31;
+  --positive:#1FA971; --negative:#E5484D;
+  --r-sm:8px; --r-md:16px; --r-lg:24px; --r-xl:32px; --r-pill:999px;
+  --margin:120px; --gutter:24px;
+  --f-display:'Geist',sans-serif; --f-body:'Inter',sans-serif; --f-mono:'Geist Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-canvas);color:var(--text-primary);font-family:var(--f-body);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+.page{width:1440px;margin:0 auto;overflow:hidden;background:var(--bg-canvas)}
+.wrap{padding:0 var(--margin)}
+
+/* ===== Type ===== */
+.display-xl{font-family:var(--f-display);font-weight:600;font-size:88px;line-height:92px;letter-spacing:-0.03em}
+.h2{font-family:var(--f-display);font-weight:600;font-size:48px;line-height:54px;letter-spacing:-0.02em}
+.h3{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:34px;letter-spacing:-0.01em}
+.h4{font-family:var(--f-display);font-weight:500;font-size:20px;line-height:26px;letter-spacing:-0.005em}
+.body-l{font-size:20px;line-height:30px;letter-spacing:-0.005em;color:var(--text-secondary)}
+.body-s{font-size:14px;line-height:20px}
+.label{font-family:var(--f-mono);font-weight:500;font-size:12px;line-height:16px;letter-spacing:0.04em;text-transform:uppercase}
+.muted{color:var(--text-secondary)}
+.accent{color:var(--accent)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:var(--r-pill);font-family:var(--f-body);font-weight:500;font-size:16px;line-height:24px;text-decoration:none;border:0;white-space:nowrap}
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-secondary{background:var(--bg-surface);color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--border)}
+.btn-dark{background:var(--bg-inverse);color:#fff}
+.btn-light{background:#fff;color:var(--text-primary)}
+.btn .arrow{width:16px;height:16px}
+
+/* ===== Nav ===== */
+.nav-holder{padding:20px var(--margin) 0;display:flex;justify-content:center}
+.nav{width:100%;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 12px 0 24px;border-radius:var(--r-pill);background:rgba(255,255,255,.72);backdrop-filter:blur(24px);box-shadow:inset 0 0 0 1px var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:600;font-size:20px;letter-spacing:-0.02em;color:var(--text-primary)}
+.logo-mark{width:28px;height:28px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--text-secondary)}
+.nav-links span.on{color:var(--text-primary)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.nav-burger{display:none}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:96px var(--margin) 0;text-align:center}
+.pill-badge{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px 0 6px;border-radius:var(--r-pill);background:var(--bg-surface);box-shadow:inset 0 0 0 1px var(--border);font-size:13px;font-weight:500}
+.pill-badge b{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.04em;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:var(--r-pill)}
+.hero h1{margin:28px auto 0;max-width:980px}
+.hero p.body-l{margin:28px auto 0;max-width:600px}
+.hero-ctas{margin-top:40px;display:flex;gap:12px;justify-content:center}
+.hero-note{margin-top:16px;font-size:13px;color:var(--text-secondary)}
+.glow{position:absolute;left:50%;top:520px;width:1100px;height:520px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,91,31,.55) 0%,rgba(255,140,60,.22) 45%,rgba(244,244,241,0) 100%);filter:blur(20px);pointer-events:none}
+
+/* ===== Product mockup ===== */
+.mock{position:relative;margin:72px auto 0;width:1200px;border-radius:var(--r-xl);background:var(--bg-surface);box-shadow:0 2px 6px rgba(20,20,26,.06),0 40px 80px -24px rgba(20,20,26,.18);padding:12px;text-align:left}
+.mock-inner{display:flex;border-radius:22px;overflow:hidden;background:var(--bg-canvas);height:640px}
+.mock-side{width:232px;background:var(--bg-surface);border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:4px}
+.mock-side .logo{font-size:16px;margin-bottom:20px}
+.mock-side .logo-mark{width:22px;height:22px;border-radius:7px}
+.side-item{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text-secondary)}
+.side-item.on{background:var(--bg-canvas);color:var(--text-primary)}
+.side-dot{width:16px;height:16px;border-radius:5px;border:1.5px solid currentColor;opacity:.7}
+.side-sep{margin:16px 10px 8px}
+.mock-main{flex:1;padding:24px;display:flex;flex-direction:column;gap:16px}
+.mock-top{display:flex;justify-content:space-between;align-items:center}
+.mock-top .h4{font-size:18px}
+.seg{display:flex;background:var(--bg-surface);border-radius:var(--r-pill);padding:3px;box-shadow:inset 0 0 0 1px var(--border)}
+.seg span{font-size:12px;font-weight:500;padding:5px 12px;border-radius:var(--r-pill);color:var(--text-secondary)}
+.seg span.on{background:var(--bg-inverse);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--bg-surface);border-radius:var(--r-md);padding:16px;box-shadow:inset 0 0 0 1px var(--border)}
+.kpi .v{font-family:var(--f-mono);font-weight:500;font-size:26px;line-height:32px;letter-spacing:-0.03em;margin-top:8px}
+.delta{display:inline-flex;font-family:var(--f-mono);font-size:12px;font-weight:500;padding:1px 6px;border-radius:6px;margin-top:6px}
+.delta.up{background:#E3F6EE;color:var(--positive)}
+.delta.down{background:#FDE7E7;color:var(--negative)}
+.mock-row{display:grid;grid-template-columns:1fr 340px;gap:12px;flex:1}
+.chart-card{background:var(--bg-surface);border-radius:var(--r-md);padding:20px;box-shadow:inset 0 0 0 1px var(--border);display:flex;flex-direction:column}
+.chart-head{display:flex;justify-content:space-between;align-items:center}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.chart-card svg{flex:1;margin-top:12px}
+.ai-card{background:var(--bg-inverse);color:#fff;border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;gap:14px}
+.ai-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.ai-chip .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,91,31,.25)}
+.ai-card p{font-size:15px;line-height:22px}
+.ai-card p b{color:var(--accent);font-weight:500}
+.cause{background:var(--bg-inverse-raised);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.cause-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-inverse-muted)}
+.cause-row span:last-child{font-family:var(--f-mono);color:#fff}
+.bar{height:6px;border-radius:3px;background:var(--border-inverse);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.ai-actions{display:flex;gap:8px;margin-top:auto}
+.ai-actions .btn{height:36px;padding:0 14px;font-size:13px}
+.btn-ghost-inv{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--border-inverse)}
+
+/* floating chips over mockup */
+.float{position:absolute;background:var(--bg-surface);border-radius:var(--r-md);box-shadow:0 2px 6px rgba(20,20,26,.06),0 24px 48px -12px rgba(20,20,26,.16);padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:500}
+.float .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.float small{display:block;font-weight:400;font-size:12px;color:var(--text-secondary)}
+.float.f1{left:-56px;top:500px}
+.float.f2{right:-48px;bottom:96px}
+
+/* ===== Logos ===== */
+.logos{padding:96px var(--margin) 0;text-align:center}
+.logo-row{margin-top:28px;display:flex;justify-content:space-between;align-items:center;color:#8E8E95}
+.wm{font-family:var(--f-display);font-weight:600;font-size:24px;letter-spacing:-0.03em;display:flex;align-items:center;gap:8px}
+.wm.serif{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-0.01em}
+.wm.mono{font-family:var(--f-mono);font-weight:500;font-size:20px;letter-spacing:0}
+.wm .shape{width:20px;height:20px;background:#8E8E95}
+
+/* ===== Section head ===== */
+.section{padding:160px var(--margin) 0}
+.s-head{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.s-head.center{max-width:900px;margin:0 auto;text-align:center;align-items:center}
+.s-head .h2{margin-top:4px}
+
+/* ===== Bento ===== */
+.bento{margin-top:64px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter)}
+.card{background:var(--bg-surface);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
+.card .h4{margin-top:auto}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.card.tall{height:480px}.card.mid{height:400px}
+.card.dark{background:var(--bg-inverse);color:#fff}
+.card.dark .muted{color:var(--text-inverse-muted)}
+.card.orange{background:var(--accent);color:#fff}
+.card.orange .muted{color:rgba(255,255,255,.8)}
+.vis{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+/* chat */
+.msg{max-width:78%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:22px}
+.msg.me{align-self:flex-end;background:var(--bg-inverse);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--bg-canvas);border-bottom-left-radius:6px}
+.msg.ai b{font-weight:500;color:var(--accent)}
+.mini-chart{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:10px}
+.mini-chart i{flex:1;background:var(--bg-subtle);border-radius:4px}
+.mini-chart i.hl{background:var(--accent)}
+.input{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 8px 0 18px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--border);color:var(--text-secondary);font-size:15px;margin-top:6px}
+.send{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center}
+/* alerts */
+.alert{display:flex;align-items:center;gap:12px;background:var(--bg-inverse-raised);border-radius:14px;padding:14px}
+.alert .dot{width:10px;height:10px;border-radius:50%}
+.alert .t{flex:1;font-size:14px}
+.alert .t small{display:block;color:var(--text-inverse-muted);font-size:12px}
+.alert .m{font-family:var(--f-mono);font-size:13px}
+/* tree */
+.tree{display:flex;flex-direction:column;gap:8px}
+.node{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;background:var(--bg-canvas);font-size:14px}
+.node span:last-child{font-family:var(--f-mono);font-size:13px}
+.node.l1{margin-left:24px}.node.l2{margin-left:48px;background:var(--accent-soft)}
+.node.l2 span:last-child{color:var(--accent)}
+/* integrations */
+.int-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.int{aspect-ratio:1/1;border-radius:16px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:500;font-size:14px;color:#fff}
+.int.on{background:#fff;color:var(--accent)}
+/* digest */
+.digest{background:var(--bg-canvas);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.digest-row{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.digest-row:last-child{border:0;padding:0}
+.digest-row span:last-child{font-family:var(--f-mono)}
+/* privacy */
+.checks{display:flex;flex-direction:column;gap:12px}
+.check{display:flex;gap:12px;align-items:center;font-size:15px}
+.tick{width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* ===== How it works ===== */
+.how{margin-top:64px;display:grid;grid-template-columns:440px 1fr;gap:64px;align-items:start}
+.steps{display:flex;flex-direction:column}
+.step{padding:28px 0;border-top:1px solid var(--border);display:flex;gap:20px}
+.step:last-child{border-bottom:1px solid var(--border)}
+.step .num{font-family:var(--f-mono);font-size:13px;color:var(--text-secondary);width:28px;padding-top:4px}
+.step .txt{display:flex;flex-direction:column;gap:8px}
+.step .txt p{color:var(--text-secondary)}
+.step.on .num{color:var(--accent)}
+.step:not(.on) .h3{color:#A5A5AB}
+.step:not(.on) .txt p{display:none}
+.how-panel{background:var(--bg-subtle);border-radius:var(--r-xl);height:560px;padding:56px;display:flex;align-items:center;justify-content:center}
+.connect{width:100%;background:var(--bg-surface);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 48px -16px rgba(20,20,26,.14)}
+.src{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--border)}
+.src .sq{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:500;font-size:13px;color:#fff}
+.src .nm{flex:1;font-weight:500;font-size:15px}
+.src .nm small{display:block;font-weight:400;font-size:13px;color:var(--text-secondary)}
+.status{font-family:var(--f-mono);font-size:12px;padding:4px 10px;border-radius:var(--r-pill)}
+.status.ok{background:#E3F6EE;color:var(--positive)}
+.status.sync{background:var(--accent-soft);color:var(--accent)}
+.status.add{box-shadow:inset 0 0 0 1px var(--border);color:var(--text-secondary)}
+
+/* ===== Metrics (dark) ===== */
+.dark-band{margin-top:160px;background:var(--bg-inverse);color:#fff;padding:120px var(--margin)}
+.dark-band .muted{color:var(--text-inverse-muted)}
+.metrics{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.metric{border-top:1px solid var(--border-inverse);padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.metric .big{font-family:var(--f-display);font-weight:600;font-size:104px;line-height:104px;letter-spacing:-0.05em}
+.metric .big sup{font-family:var(--f-mono);font-weight:500;font-size:28px;letter-spacing:0;vertical-align:top;line-height:44px;color:var(--accent);margin-left:6px}
+/* testimonials */
+.quotes{margin-top:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.quote{background:var(--bg-inverse-raised);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:32px;min-height:340px}
+.quote p{font-family:var(--f-display);font-size:22px;line-height:30px;letter-spacing:-0.01em}
+.who{margin-top:auto;display:flex;align-items:center;gap:12px}
+.ava{width:44px;height:44px;border-radius:50%;flex:none}
+.who b{display:block;font-weight:500;font-size:15px}
+.who small{font-size:13px;color:var(--text-inverse-muted)}
+.quote.feature{background:var(--accent)}
+.quote.feature small{color:rgba(255,255,255,.8)}
+
+/* ===== Pricing ===== */
+.plans{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.plan{background:var(--bg-surface);border-radius:var(--r-lg);padding:32px;display:flex;flex-direction:column;gap:24px}
+.plan .price{display:flex;align-items:baseline;gap:6px}
+.plan .price b{font-family:var(--f-mono);font-weight:500;font-size:56px;line-height:60px;letter-spacing:-0.04em}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:center}
+.plan li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.plan .btn{justify-content:center;width:100%}
+.plan.featured{background:var(--bg-inverse);color:#fff;box-shadow:0 30px 60px -20px rgba(255,91,31,.45)}
+.plan.featured .muted{color:var(--text-inverse-muted)}
+.plan-top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 10px;border-radius:var(--r-pill)}
+.sep{height:1px;background:var(--border)}
+.plan.featured .sep{background:var(--border-inverse)}
+
+/* ===== FAQ ===== */
+.faq-wrap{margin-top:0;display:grid;grid-template-columns:440px 1fr;gap:64px}
+.faq{display:flex;flex-direction:column}
+.qa{border-top:1px solid var(--border);padding:26px 0;display:flex;flex-direction:column;gap:12px}
+.qa:last-child{border-bottom:1px solid var(--border)}
+.qa-q{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.pm{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--border);display:flex;align-items:center;justify-content:center;flex:none;font-family:var(--f-mono);font-size:16px}
+.qa.open .pm{background:var(--bg-inverse);color:#fff;box-shadow:none}
+.qa p{color:var(--text-secondary);max-width:640px}
+
+/* ===== Final CTA ===== */
+.cta{margin:160px var(--margin) 0;background:var(--bg-inverse);border-radius:40px;padding:120px 64px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta .glow2{position:absolute;left:50%;bottom:-300px;width:1000px;height:520px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,91,31,.75) 0%,rgba(255,91,31,.25) 45%,rgba(17,17,19,0) 100%)}
+.cta .display-xl{position:relative;font-size:72px;line-height:76px;max-width:820px;margin:0 auto}
+.cta p{position:relative;margin:24px auto 0;max-width:520px;color:var(--text-inverse-muted)}
+.cta .hero-ctas{position:relative}
+
+.credit{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 16px 16px 32px;border-radius:var(--r-pill);background:var(--bg-inverse);color:var(--text-inverse-muted)}
+.credit .who-c{display:flex;align-items:center;gap:16px;font-size:15px}
+.credit .nm b{color:#fff;font-weight:500}
+.credit .label{color:var(--accent)}
+.credit .links{display:flex;gap:8px}
+.credit .cl{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:var(--r-pill);background:var(--bg-inverse-raised);box-shadow:inset 0 0 0 1px var(--border-inverse);color:#fff;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.m .credit{flex-direction:column;align-items:stretch;gap:20px;padding:28px 20px 20px;border-radius:24px}
+.m .credit .who-c{flex-direction:column;align-items:flex-start;gap:8px}
+.m .credit .nm{font-size:15px;line-height:22px}
+.m .credit .nm b{display:block;font-family:var(--f-display);font-weight:600;font-size:24px;line-height:30px;letter-spacing:-0.01em;margin-top:2px}
+.m .credit .links{flex-direction:column;gap:10px}
+.m .credit .cl{height:52px;justify-content:center;font-size:14px;padding:0 14px}
+.credit .cl svg{flex:none}
+/* ===== Footer ===== */
+.footer{padding:96px var(--margin) 48px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:var(--gutter)}
+.foot-col{display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--text-secondary)}
+.foot-col .label{color:var(--text-primary);margin-bottom:6px}
+.foot-bottom{margin-top:80px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary)}
+.giant{margin-top:64px;font-family:var(--f-display);font-weight:600;font-size:300px;line-height:240px;letter-spacing:-0.06em;color:var(--bg-subtle);text-align:center}
+
+/* ================= MOBILE 390 ================= */
+.m .page{width:390px}
+.m{--margin:20px;--gutter:16px}
+.m .display-xl{font-size:44px;line-height:48px;letter-spacing:-0.025em}
+.m .h2{font-size:34px;line-height:40px;letter-spacing:-0.015em}
+.m .h3{font-size:22px;line-height:28px}
+.m .body-l{font-size:17px;line-height:26px}
+.m .nav-holder{padding-top:12px}
+.m .nav{height:56px;padding:0 8px 0 16px}
+.m .nav-links,.m .nav-actions .btn-secondary,.m .nav-actions .login{display:none}
+.m .nav-burger{display:flex;width:40px;height:40px;border-radius:50%;background:var(--bg-inverse);align-items:center;justify-content:center}
+.m .hero{padding-top:56px}
+.m .hero h1{margin-top:20px}
+.m .hero p.body-l{margin-top:20px}
+.m .hero-ctas{flex-direction:column;margin-top:32px}
+.m .hero-ctas .btn{justify-content:center}
+.m .glow{top:470px;width:600px;height:420px}
+.m .mock{width:350px;margin-top:48px;padding:6px;border-radius:24px}
+.m .mock-inner{height:auto;border-radius:18px}
+.m .mock-side,.m .mock-top .seg,.m .kpis .kpi:nth-child(n+3),.m .chart-card{display:none}
+.m .mock-main{padding:14px;gap:12px}
+.m .kpis{grid-template-columns:1fr 1fr;gap:8px}
+.m .kpi .v{font-size:20px;line-height:26px}
+.m .mock-row{grid-template-columns:1fr}
+.m .float{display:none}
+.m .logos{padding-top:64px}
+.m .logo-row{flex-wrap:wrap;justify-content:center;gap:20px 32px}
+.m .wm{font-size:19px}
+.m .section{padding-top:96px}
+.m .bento{margin-top:40px;grid-template-columns:1fr;gap:16px}
+.m .c7,.m .c5,.m .c4,.m .c8{grid-column:span 1}
+.m .card{padding:24px}
+.m .card.tall,.m .card.mid{height:auto;min-height:360px}
+.m .card .h4{margin-top:16px}
+.m .how{grid-template-columns:1fr;gap:32px;margin-top:40px}
+.m .how-panel{height:auto;padding:20px;border-radius:24px}
+.m .connect{padding:16px}
+.m .src .nm small{display:none}
+.m .src{padding:10px}
+.m .msg{max-width:90%}
+.m .plan .price b{font-size:48px}
+.m .dark-band{margin-top:96px;padding:80px var(--margin)}
+.m .metrics{grid-template-columns:1fr;gap:32px;margin-top:40px}
+.m .metric .big{font-size:72px;line-height:72px}
+.m .quotes{grid-template-columns:1fr;margin-top:64px;gap:16px}
+.m .quote{min-height:auto;padding:24px}
+.m .quote p{font-size:19px;line-height:27px}
+.m .plans{grid-template-columns:1fr;margin-top:40px;gap:16px}
+.m .plan{padding:24px}
+.m .faq-wrap{grid-template-columns:1fr;gap:32px}
+.m .cta{margin:96px 12px 0;border-radius:28px;padding:72px 20px}
+.m .cta .display-xl{font-size:40px;line-height:44px}
+.m .cta .glow2{width:520px;height:400px;bottom:-240px}
+.m .footer{padding-top:64px}
+.m .foot-top{grid-template-columns:1fr 1fr;gap:32px 16px}
+.m .foot-top .foot-col:first-child{grid-column:span 2}
+.m .foot-bottom{flex-direction:column;gap:8px;margin-top:48px}
+.m .giant{font-size:112px;line-height:96px;margin-top:40px}
+.m .desk-only{display:none}
+.mob-only{display:none}
+.m .mob-only{display:block}
+
+/* ===== About-the-author popup (Armenian) ===== */
+.about{margin:auto;padding:0;border:0;background:transparent;max-width:min(540px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:visible;color:var(--text-primary);font-family:'Noto Sans Armenian',var(--f-body)}
+.about::backdrop{background:rgba(17,17,19,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.about[open]{animation:aboutIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes aboutIn{from{opacity:0;transform:translateY(32px) scale(.97)}}
+.about:focus,.about:focus-visible{outline:none}
+.about__card{position:relative;background:var(--bg-surface);border-radius:var(--r-xl);overflow:hidden;max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 40px 80px -20px rgba(17,17,19,.45)}
+.about__top{position:relative;overflow:hidden;background:var(--bg-inverse);color:#fff;padding:32px 32px 28px}
+.about__glow{position:absolute;right:-120px;bottom:-180px;width:420px;height:320px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,91,31,.75) 0%,rgba(255,91,31,.2) 50%,rgba(17,17,19,0) 100%);pointer-events:none}
+.about__k{position:relative;display:inline-block;font-size:13px;font-weight:500;padding:5px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--border-inverse);color:var(--accent)}
+.about__k--ink{background:var(--accent-soft);box-shadow:none;color:var(--accent);margin:8px 0 12px}
+.about__name{position:relative;font-family:'Noto Sans Armenian',var(--f-display);font-weight:600;font-size:36px;line-height:1.15;letter-spacing:-.01em;margin:16px 0 6px}
+.about__role{position:relative;font-size:14px;color:var(--text-inverse-muted)}
+.about__body{padding:24px 32px 32px}
+.about__body p{margin:0 0 10px;font-size:15.5px;line-height:1.65}
+.about__small{font-size:13px!important;color:var(--text-secondary)}
+.about__links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:20px}
+.about__links a{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--bg-canvas);box-shadow:inset 0 0 0 1px var(--border);text-decoration:none;color:var(--text-primary);font-family:var(--f-body);font-size:14.5px;font-weight:500;line-height:1.25;transition:background .2s,transform .25s}
+.about__links a:hover{background:var(--accent-soft);transform:translateY(-2px)}
+.about__links .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--bg-inverse);color:#fff;display:grid;place-items:center}
+.about__links svg{width:19px;height:19px}
+.about__links small{display:block;font-family:'Noto Sans Armenian',var(--f-body);font-size:11.5px;font-weight:400;color:var(--text-secondary)}
+.about__links a>span:last-child{min-width:0;overflow-wrap:anywhere}
+.about__phone{display:flex;gap:8px}
+.about__phone>a:first-child{flex:1}
+.about__links a.about__mini{flex:none;width:58px;padding:0;justify-content:center;background:var(--bg-inverse);color:#fff;box-shadow:none}
+.about__links a.about__mini:hover{background:var(--accent)}
+.about__go{width:100%;justify-content:center;height:54px;font-family:'Noto Sans Armenian',var(--f-body);font-weight:600;cursor:pointer}
+.about__go svg{width:18px;height:18px}
+.about__x{position:absolute;right:16px;top:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .3s}
+.about__x:hover{background:var(--accent);transform:rotate(90deg)}
+.about__x svg{width:20px;height:20px}
+.aboutfab{position:fixed;left:20px;bottom:20px;z-index:55;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:var(--r-pill);border:0;background:var(--bg-inverse);color:#fff;font-family:'Noto Sans Armenian',var(--f-body);font-size:13.5px;font-weight:500;cursor:pointer;box-shadow:0 12px 28px -8px rgba(17,17,19,.45);transition:transform .25s}
+.aboutfab:hover{transform:translateY(-3px)}
+.aboutfab__dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,91,31,.28)}
+@media (max-width:600px){
+  .about{max-width:100vw;width:100vw;margin:auto 0 0}
+  .about[open]{animation:sheetIn .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheetIn{from{transform:translateY(100%)}}
+  .about__card{border-radius:26px 26px 0 0;max-height:92dvh}
+  .about__top{padding:26px 20px 22px}
+  .about__name{font-size:30px}
+  .about__body{padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+  .aboutfab{left:12px;bottom:12px;height:42px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.about[open],.about__links a,.aboutfab{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- NAV -->
+<header class="nav-holder" data-name="Nav">
+  <nav class="nav">
+    <div class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8.5h3l2-5 4 9 2-4h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EDAI</div>
+    <div class="nav-links"><span class="on">Product</span><span>How it works</span><span>Customers</span><span>Pricing</span><span>Docs</span></div>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-secondary login">Log in</a>
+      <a class="btn btn-sm btn-dark desk-only">Start free</a>
+      <a class="btn btn-sm btn-primary mob-only" style="display:none"></a>
+      <span class="nav-burger"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 6h12M3 12h12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" data-name="Hero">
+  <div class="glow"></div>
+  <span class="pill-badge"><b>NEW</b>EDAI 2.0: ask your data in plain English</span>
+  <h1 class="display-xl">Your data, explained<br>before you <span class="accent">ask.</span></h1>
+  <p class="body-l">EDAI watches every metric in your store, spots what changed and tells you why. In one sentence, not one more dashboard.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary">Start free for 14 days <svg class="arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn btn-secondary">Watch 2-min demo</a>
+  </div>
+  <div class="hero-note">No credit card · Connects to Shopify, Stripe and GA4 in 5 minutes</div>
+
+  <div class="mock" data-name="Product mockup">
+    <div class="mock-inner">
+      <aside class="mock-side">
+        <div class="logo"><span class="logo-mark"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M1 8.5h3l2-5 4 9 2-4h3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EDAI</div>
+        <div class="side-item on"><span class="side-dot"></span>Overview</div>
+        <div class="side-item"><span class="side-dot"></span>Ask EDAI</div>
+        <div class="side-item"><span class="side-dot"></span>Alerts <span style="margin-left:auto;font-family:var(--f-mono);font-size:11px;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px">3</span></div>
+        <div class="side-item"><span class="side-dot"></span>Reports</div>
+        <div class="side-item"><span class="side-dot"></span>Sources</div>
+        <div class="label muted side-sep">Saved</div>
+        <div class="side-item"><span class="side-dot"></span>Weekly revenue</div>
+        <div class="side-item"><span class="side-dot"></span>Checkout funnel</div>
+        <div class="side-item"><span class="side-dot"></span>EU markets</div>
+      </aside>
+      <div class="mock-main">
+        <div class="mock-top"><div class="h4">Good morning, Mira</div><div class="seg"><span>24h</span><span class="on">7 days</span><span>30 days</span><span>Quarter</span></div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label muted">Revenue</div><div class="v">$184.2k</div><span class="delta up">+12.4%</span></div>
+          <div class="kpi"><div class="label muted">Orders</div><div class="v">3,912</div><span class="delta up">+8.1%</span></div>
+          <div class="kpi"><div class="label muted">Conversion</div><div class="v">2.84%</div><span class="delta down">−0.6 pp</span></div>
+          <div class="kpi"><div class="label muted">AOV</div><div class="v">$47.10</div><span class="delta up">+3.9%</span></div>
+        </div>
+        <div class="mock-row">
+          <div class="chart-card">
+            <div class="chart-head"><div class="h4" style="font-size:16px">Revenue by day</div><div class="legend"><span><i style="background:var(--text-primary)"></i>This week</span><span><i style="background:#D4D4CE"></i>Last week</span></div></div>
+            <svg viewBox="0 0 560 300" preserveAspectRatio="none" width="100%" height="300">
+              <g stroke="#ECECE7" stroke-width="1"><line x1="0" y1="60" x2="560" y2="60"/><line x1="0" y1="130" x2="560" y2="130"/><line x1="0" y1="200" x2="560" y2="200"/><line x1="0" y1="270" x2="560" y2="270"/></g>
+              <path d="M0 190 C40 180 70 170 93 165 S150 150 186 158 S250 170 280 150 S340 140 373 135 S430 120 466 118 S530 105 560 100" fill="none" stroke="#D4D4CE" stroke-width="2.5"/>
+              <path d="M0 170 C40 150 70 140 93 128 S150 110 186 225 S240 140 280 105 S340 90 373 80 S430 70 466 60 S530 50 560 40" fill="none" stroke="#16161A" stroke-width="2.5"/>
+              <path d="M0 170 C40 150 70 140 93 128 S150 110 186 225 S240 140 280 105 S340 90 373 80 S430 70 466 60 S530 50 560 40 V300 H0Z" fill="url(#g1)" opacity=".5"/>
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16161A" stop-opacity=".12"/><stop offset="1" stop-color="#16161A" stop-opacity="0"/></linearGradient></defs>
+              <circle cx="186" cy="225" r="14" fill="#FF5B1F" opacity=".18"/><circle cx="186" cy="225" r="6" fill="#FF5B1F" stroke="#fff" stroke-width="2"/>
+              <g font-family="Geist Mono" font-size="11" fill="#9A9AA3"><text x="0" y="296">MON</text><text x="88" y="296">TUE</text><text x="176" y="296">WED</text><text x="264" y="296">THU</text><text x="356" y="296">FRI</text><text x="448" y="296">SAT</text><text x="530" y="296">SUN</text></g>
+            </svg>
+          </div>
+          <div class="ai-card">
+            <span class="ai-chip"><span class="pulse"></span>EDAI insight · 2 min ago</span>
+            <p>Revenue in Germany fell <b>18% on Wednesday</b>. 74% of the drop comes from failed payments on iOS after the 9:40 release.</p>
+            <div class="cause">
+              <div class="cause-row"><span>Card declines · iOS app</span><span>74%</span></div><div class="bar"><i style="width:74%"></i></div>
+              <div class="cause-row"><span>Shipping estimate missing</span><span>19%</span></div><div class="bar"><i style="width:19%"></i></div>
+              <div class="cause-row"><span>Other</span><span>7%</span></div><div class="bar"><i style="width:7%"></i></div>
+            </div>
+            <div class="ai-actions"><a class="btn btn-primary">Open root cause</a><a class="btn btn-ghost-inv">Share to Slack</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="float f1"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v8M9 13.5v.5" stroke="#FF5B1F" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="9" r="8" stroke="#FF5B1F" stroke-width="1.5" opacity=".4"/></svg></span><div>Anomaly detected<small>Checkout · DE · iOS</small></div></div>
+    <div class="float f2"><span class="ic" style="background:#E3F6EE"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5l3 3 7-7" stroke="#1FA971" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Weekly digest sent<small>to #growth · 12 people</small></div></div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos" data-name="Logos">
+  <div class="label muted">Trusted by 1,200+ commerce teams</div>
+  <div class="logo-row">
+    <span class="wm"><span class="shape" style="border-radius:50%"></span>northwind</span>
+    <span class="wm serif">Halcyon&amp;Co</span>
+    <span class="wm mono">KESTREL/</span>
+    <span class="wm"><span class="shape" style="transform:rotate(45deg);width:16px;height:16px"></span>Lumen</span>
+    <span class="wm serif">Fernway</span>
+    <span class="wm">orbital<span class="accent" style="color:#8E8E95">°</span></span>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section class="section" id="product" data-name="Features">
+  <div class="s-head">
+    <span class="label accent">01 · What EDAI does</span>
+    <h2 class="h2">One analyst that never sleeps, for the whole team.</h2>
+    <p class="body-l">Stop digging through tabs. EDAI reads your sources every 15 minutes and brings you only what matters.</p>
+  </div>
+  <div class="bento">
+    <div class="card c7 tall" data-name="Card / Ask">
+      <div class="vis">
+        <div class="msg me">Why did repeat orders drop last week?</div>
+        <div class="msg ai">Repeat orders fell <b>11%</b> because the loyalty email didn't send on Monday. Customers who got it last month ordered 2.3× more.
+          <div class="mini-chart"><i style="height:60%"></i><i style="height:72%"></i><i style="height:65%"></i><i style="height:80%"></i><i class="hl" style="height:34%"></i><i style="height:70%"></i><i style="height:76%"></i></div>
+        </div>
+        <div class="input">Ask anything about your store…<span class="send"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M4 7l4-4 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+      <div class="h4">Ask in plain English</div>
+      <p class="muted">No SQL, no pivot tables. Get an answer with the chart and the reason behind it.</p>
+    </div>
+    <div class="card c5 tall dark" data-name="Card / Alerts">
+      <div class="vis">
+        <div class="alert"><span class="dot" style="background:var(--negative)"></span><div class="t">Conversion · iOS<small>Today, 10:12</small></div><span class="m" style="color:#FF8A8D">−22%</span></div>
+        <div class="alert"><span class="dot" style="background:var(--accent)"></span><div class="t">Ad spend · Meta<small>Today, 08:30</small></div><span class="m" style="color:var(--accent)">+41%</span></div>
+        <div class="alert"><span class="dot" style="background:var(--positive)"></span><div class="t">Refund rate · EU<small>Yesterday</small></div><span class="m" style="color:#5BD6A2">−9%</span></div>
+      </div>
+      <div class="h4">Alerts that explain themselves</div>
+      <p class="muted">Every alert comes with a cause and a suggested next step. No noise at 3 a.m.</p>
+    </div>
+    <div class="card c4 mid" data-name="Card / Root cause">
+      <div class="vis tree">
+        <div class="node"><span>Revenue</span><span>−18%</span></div>
+        <div class="node l1"><span>Germany</span><span>−31%</span></div>
+        <div class="node l2"><span>iOS checkout</span><span>−74%</span></div>
+      </div>
+      <div class="h4">Root cause in one click</div>
+      <p class="muted">EDAI drills down by country, device and channel for you.</p>
+    </div>
+    <div class="card c4 mid orange" data-name="Card / Integrations">
+      <div class="vis"><div class="int-grid"><div class="int on">SH</div><div class="int">ST</div><div class="int on">GA</div><div class="int">PG</div><div class="int">KL</div><div class="int on">HS</div><div class="int">BQ</div><div class="int">+40</div></div></div>
+      <div class="h4">Live in 5 minutes</div>
+      <p class="muted">40+ sources out of the box. Read-only access, nothing to install.</p>
+    </div>
+    <div class="card c4 mid" data-name="Card / Digest">
+      <div class="vis"><div class="digest">
+        <div class="label muted">Monday digest</div>
+        <div class="digest-row"><span>Revenue</span><span>$184.2k <span style="color:var(--positive)">↑</span></span></div>
+        <div class="digest-row"><span>New customers</span><span>1,204 <span style="color:var(--positive)">↑</span></span></div>
+        <div class="digest-row"><span>Return rate</span><span>4.1% <span style="color:var(--negative)">↑</span></span></div>
+      </div></div>
+      <div class="h4">A digest people actually read</div>
+      <p class="muted">Five numbers and three sentences, in Slack or email.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how" data-name="How it works">
+  <div class="s-head">
+    <span class="label accent">02 · How it works</span>
+    <h2 class="h2">From zero to first insight before your coffee cools.</h2>
+  </div>
+  <div class="how">
+    <div class="steps">
+      <div class="step on"><span class="num">01</span><div class="txt"><div class="h3">Connect your sources</div><p>Sign in with Shopify, Stripe or GA4. EDAI gets read-only access and starts learning your normal.</p></div></div>
+      <div class="step"><span class="num">02</span><div class="txt"><div class="h3">EDAI learns your baseline</div><p>Seasonality, campaigns, weekends.</p></div></div>
+      <div class="step"><span class="num">03</span><div class="txt"><div class="h3">Get answers, not charts</div><p>Insights in Slack.</p></div></div>
+    </div>
+    <div class="how-panel">
+      <div class="connect">
+        <div class="h4">Connect a source</div>
+        <div class="src"><span class="sq" style="background:#5E8E3E">SH</span><div class="nm">Shopify<small>Orders, products, customers</small></div><span class="status ok">Connected</span></div>
+        <div class="src"><span class="sq" style="background:#635BFF">ST</span><div class="nm">Stripe<small>Payments, refunds, disputes</small></div><span class="status sync">Syncing 64%</span></div>
+        <div class="src"><span class="sq" style="background:#E37400">GA</span><div class="nm">Google Analytics 4<small>Sessions, funnels, channels</small></div><span class="status add">+ Connect</span></div>
+        <div class="src"><span class="sq" style="background:#16161A">PG</span><div class="nm">Postgres<small>Any table, read-only</small></div><span class="status add">+ Connect</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS + TESTIMONIALS (dark) -->
+<section class="dark-band" id="customers" data-name="Results">
+  <div class="s-head">
+    <span class="label accent">03 · Results</span>
+    <h2 class="h2">Teams find problems hours earlier. And fix them the same day.</h2>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="big">6.5<sup>h</sup></div><p class="muted">saved per analyst every week on routine reports</p></div>
+    <div class="metric"><div class="big">37<sup>min</sup></div><p class="muted">average time from anomaly to known cause</p></div>
+    <div class="metric"><div class="big">3.4<sup>×</sup></div><p class="muted">more people on the team check the numbers weekly</p></div>
+  </div>
+  <div class="quotes">
+    <div class="quote"><p>“We caught a broken checkout on Black Friday in 12 minutes. Last year it took us a full day.”</p><div class="who"><span class="ava" style="background:linear-gradient(135deg,#FFB38A,#FF5B1F)"></span><div><b>Ana Petrosyan</b><small>Head of Growth, Northwind</small></div></div></div>
+    <div class="quote feature"><p>“EDAI replaced three dashboards and one very tired analyst. Now the whole team reads the numbers.”</p><div class="who"><span class="ava" style="background:linear-gradient(135deg,#fff,#FFD3BF)"></span><div><b>Daniel Ortiz</b><small>COO, Fernway</small></div></div></div>
+    <div class="quote"><p>“The Monday digest is the only email our founders open first. It’s that short and that useful.”</p><div class="who"><span class="ava" style="background:linear-gradient(135deg,#C9C9FF,#6B6BFF)"></span><div><b>Lea Fischer</b><small>Data Lead, Lumen</small></div></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" data-name="Pricing">
+  <div class="s-head center">
+    <span class="label accent">04 · Pricing</span>
+    <h2 class="h2">Simple pricing that grows with you.</h2>
+    <p class="body-l">Start free. Upgrade when EDAI starts paying for itself.</p>
+  </div>
+  <div class="plans">
+    <div class="plan"><div class="plan-top"><div class="h4">Starter</div></div><div class="price"><b>$0</b><span class="muted">/ month</span></div><p class="muted">For solo founders checking the basics.</p><div class="sep"></div><ul><li>2 data sources</li><li>Daily alerts</li><li>50 questions a month</li><li>Email digest</li></ul><a class="btn btn-secondary" style="margin-top:auto">Start free</a></div>
+    <div class="plan featured"><div class="plan-top"><div class="h4">Growth</div><span class="tag">Most popular</span></div><div class="price"><b>$89</b><span class="muted">/ month</span></div><p class="muted">For teams that run on numbers every day.</p><div class="sep"></div><ul><li>Unlimited sources</li><li>Real-time alerts with root cause</li><li>Unlimited questions</li><li>Slack and Teams digest</li><li>10 seats included</li></ul><a class="btn btn-primary" style="margin-top:auto">Start 14-day trial</a></div>
+    <div class="plan"><div class="plan-top"><div class="h4">Scale</div></div><div class="price"><b>Custom</b></div><p class="muted">For multi-brand companies and agencies.</p><div class="sep"></div><ul><li>Everything in Growth</li><li>Warehouse connectors</li><li>SSO and audit log</li><li>Dedicated analyst onboarding</li></ul><a class="btn btn-dark" style="margin-top:auto">Talk to sales</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" data-name="FAQ">
+  <div class="faq-wrap">
+    <div class="s-head"><span class="label accent">05 · FAQ</span><h2 class="h2">Questions, answered.</h2><p class="body-l">Can't find yours? Write to us, a human replies within a day.</p></div>
+    <div class="faq">
+      <div class="qa open"><div class="qa-q"><div class="h4">Is my data safe with EDAI?</div><span class="pm">−</span></div><p>EDAI only gets read-only access. Data is encrypted in transit and at rest, stored in the EU, and never used to train public models.</p></div>
+      <div class="qa"><div class="qa-q"><div class="h4">Do I need a data team to set it up?</div><span class="pm">+</span></div></div>
+      <div class="qa"><div class="qa-q"><div class="h4">How is EDAI different from a BI dashboard?</div><span class="pm">+</span></div></div>
+      <div class="qa"><div class="qa-q"><div class="h4">Which sources do you support?</div><span class="pm">+</span></div></div>
+      <div class="qa"><div class="qa-q"><div class="h4">Can I cancel any time?</div><span class="pm">+</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta" data-name="Final CTA">
+  <div class="glow2"></div>
+  <h2 class="display-xl">Stop staring at dashboards. Start getting answers.</h2>
+  <p>Connect your store in five minutes. Your first insight arrives before lunch.</p>
+  <div class="hero-ctas"><a class="btn btn-primary">Start free for 14 days</a><a class="btn btn-light">Book a demo</a></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" data-name="Footer">
+  <div class="foot-top">
+    <div class="foot-col"><div class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8.5h3l2-5 4 9 2-4h3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>EDAI</div><p style="max-width:260px;margin-top:8px">The AI analyst for commerce teams. Made in Yerevan and Berlin.</p></div>
+    <div class="foot-col"><span class="label">Product</span><span>Overview</span><span>Ask EDAI</span><span>Alerts</span><span>Integrations</span></div>
+    <div class="foot-col"><span class="label">Company</span><span>About</span><span>Customers</span><span>Careers</span><span>Blog</span></div>
+    <div class="foot-col"><span class="label">Resources</span><span>Docs</span><span>Changelog</span><span>Status</span><span>Security</span></div>
+    <div class="foot-col"><span class="label">Social</span><span>LinkedIn</span><span>X / Twitter</span><span>YouTube</span></div>
+  </div>
+  <div class="giant">edai</div>
+  <div class="foot-bottom"><span>© 2026 EDAI Labs. Concept project, fictional brand.</span><span>Privacy · Terms · Cookies</span></div>
+  <div class="credit"><div class="who-c"><span class="label">Portfolio concept</span><span class="nm">Design by <b>Eduard Khachatryan</b></span></div><div class="links"><a class="cl" href="tel:+37494925544"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5.5 2.5H3.5a1 1 0 0 0-1 1C2.5 9 7 13.5 12.5 13.5a1 1 0 0 0 1-1v-2l-2.5-1-1.2 1.2A7 7 0 0 1 5.3 6.2L6.5 5z" stroke="#FF5B1F" stroke-width="1.4" stroke-linejoin="round"/></svg>+374 94 925 544</a><a class="cl" href="mailto:edkhachatryan.aghvani@gmail.com"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="9" rx="2" stroke="#FF5B1F" stroke-width="1.4"/><path d="M2.5 4.5 8 8.5l5.5-4" stroke="#FF5B1F" stroke-width="1.4" stroke-linejoin="round"/></svg>edkhachatryan.aghvani@gmail.com</a></div></div>
+</footer>
+
+</div>
+<button class="aboutfab" type="button" data-about aria-haspopup="dialog"><span class="aboutfab__dot"></span>Հեղինակի մասին</button>
+<dialog class="about" id="about" lang="hy" aria-labelledby="about-name">
+<div class="about__card">
+<button class="about__x" type="button" data-close aria-label="Փակել"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+<div class="about__top"><div class="about__glow"></div>
+<span class="about__k">Կայքի հեղինակ</span>
+<h2 class="about__name" id="about-name">Էդուարդ Խաչատրյան</h2>
+<span class="about__role">Վեբ դիզայներ · Eduard Khachatryan</span></div>
+<div class="about__body">
+<p>EDAI-ն հորինված AI-վերլուծական ծառայության կոնցեպտ կայք է, որը ես ստեղծել եմ իմ պորտֆոլիոյի համար։ Դիզայնը, ինտերֆեյսի մակետները և տեքստերը պատրաստված են զրոյից։</p>
+<p class="about__small">Ընկերությունը, թվերը, գները և կարծիքները հորինված են։</p>
+<span class="about__k about__k--ink">Կապ</span>
+<div class="about__links">
+<div class="about__phone"><a href="tel:+37494925544"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6c0 1-.8 1.8-1.8 1.8A16.3 16.3 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></span><span><small>Հեռախոս · Telegram · WhatsApp</small>+374 94 925 544</span></a>
+<a class="about__mini" href="https://t.me/+37494925544" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 4.5 3.6 11.1c-.9.4-.9 1.6.1 1.9l4.2 1.3 1.6 5c.3.8 1.3 1 1.9.4l2.3-2.2 4.4 3.2c.7.5 1.7.1 1.9-.7l3-13.2c.2-1-.8-1.8-1.7-1.3Z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="m8 14.2 9-6.2-6.6 7.6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></a>
+<a class="about__mini" href="https://wa.me/37494925544" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1.2-4.1A8.5 8.5 0 1 1 8.4 19L4 20Z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1.1-1.6-2-1-1 .9c-1-.4-2.2-1.6-2.6-2.6l.9-1-1-2-1.8 1Z" fill="currentColor"/></svg></a></div>
+<a href="https://instagram.com/ed_717" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span><small>Instagram</small>@ed_717</span></a>
+<a href="mailto:edkhachatryan.aghvani@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>Էլ. փոստ</small>edkhachatryan.aghvani@gmail.com</span></a>
+</div>
+<button class="btn btn-primary about__go" type="button" data-close>Դիտել կայքը <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div></div></dialog>
+<script>{const a=document.getElementById('about');if(a&&a.showModal){const go=a.querySelector('.about__go');const open=()=>{if(!a.open){a.showModal();go.focus()}};const close=()=>a.close();document.querySelectorAll('[data-about]').forEach(b=>b.addEventListener('click',open));a.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));a.addEventListener('click',e=>{if(e.target===a)close()});let seen=false;try{seen=sessionStorage.getItem('edai-about')==='1';sessionStorage.setItem('edai-about','1')}catch(e){}if(location.hash==='#about')open();else if(!seen)setTimeout(open,1200);}}</script>
+
+<script>{const f=()=>{const w=innerWidth,b=document.body;b.classList.toggle('m',w<900);b.style.zoom=(w>=900&&w<1440)?(w/1440):'';};f();addEventListener('resize',f);}</script>
+</body>
+</html>
